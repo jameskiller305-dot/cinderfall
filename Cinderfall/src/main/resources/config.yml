@@ -1,8 +1,0 @@
-ability:
-  cooldown-seconds: 30
-  range: 50
-  strike-damage: 4.0
-  strike-radius: 2.5
-  # 4 = TNT, 6 = charged creeper
-  explosion-power: 6.0
-  explosion-breaks-blocks: false
