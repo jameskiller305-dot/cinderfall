@@ -1,0 +1,29 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o -q Cinderfall.zip -d project
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: project/pom.xml
+      - name: Build plugin
+        run: |
+          for i in 1 2 3 4; do
+            mvn -B package -f project/pom.xml && exit 0
+            sleep 90
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cinderfall-plugin
+          path: project/target/Cinderfall-*.jar
